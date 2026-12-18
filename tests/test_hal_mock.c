@@ -48,6 +48,9 @@ int main(void)
     for (i = 0; i < 160; ++i)
         mic[i] = 1234;
     assert(alsa_in_read(in, mic, 160) == 160 && mic[0] == 0 && mic[159] == 0);
+    in = alsa_in_open("mic1", 16000, 2);   /* stereo: both channels of every frame zeroed */
+    mic[159] = 1234;
+    assert(alsa_in_read(in, mic, 80) == 80 && mic[159] == 0);
     alsa_in_close(in);
 
     assert(!car_audio_start());

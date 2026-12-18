@@ -94,19 +94,20 @@ int alsa_out_write(struct alsa_out* o, const short* pcm, unsigned frames)
 void alsa_out_close(struct alsa_out* o) { o->pcm = 0; }
 
 /* the microphone: silence at the asked rate */
-static unsigned g_mic_rate;
+static unsigned g_mic_rate, g_mic_channels;
 
 void* alsa_in_open(const char* name, unsigned rate, unsigned channels)
 {
-    (void)name, (void)channels;
+    (void)name;
     g_mic_rate = rate;
+    g_mic_channels = channels;
     return &g_mic_rate;
 }
 
 int alsa_in_read(void* pcm, short* buf, unsigned frames)
 {
     (void)pcm;
-    memset(buf, 0, frames * sizeof(short));   /* shortcut: one channel only, widen when a stereo mic is asked for */
+    memset(buf, 0, frames * g_mic_channels * sizeof(short));
     if (g_mic_rate)
         sleep_ms(frames * 1000 / g_mic_rate);
     return (int)frames;
