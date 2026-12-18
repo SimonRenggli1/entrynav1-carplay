@@ -1,0 +1,3 @@
+[submodule "upstream/entry-carplay"]
+	path = upstream/entry-carplay
+	url = https://github.com/deathwalker80/entry-carplay.git
